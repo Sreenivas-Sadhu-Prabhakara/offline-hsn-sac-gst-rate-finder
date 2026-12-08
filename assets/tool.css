@@ -1,0 +1,42 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. */
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.fine { font-size:.82rem; color:var(--ink-3); margin:6px 0 12px; }
+.fine.bad { color:var(--bad); }
+.fine:empty { display:none; }
+.fine.inline { display:inline; margin:0; }
+.lbl { display:block; font-size:.85rem; font-weight:600; color:var(--ink-2); margin-bottom:5px; }
+.block { margin:28px 0; }
+.cols.calc { padding:0; }
+.note.asof { margin-top:22px; }
+.searchrow { display:flex; gap:8px; align-items:center; }
+.searchrow input, .searchrow .grow { flex:1; min-width:0; }
+.btn.small { padding:6px 12px; font-size:.85rem; }
+.results { list-style:none; padding:0; margin:14px 0 0; display:grid; gap:10px; }
+.result { border:1px solid var(--line); border-radius:10px; padding:10px 12px; display:flex; gap:10px; align-items:flex-start; justify-content:space-between; }
+.result[aria-current=true] { border-color:var(--tool); box-shadow:0 0 0 1px var(--tool); }
+.result .rn { font-weight:600; }
+.result .rm { font-size:.82rem; color:var(--ink-3); margin-top:2px; }
+.code { font-family:var(--mono); font-weight:700; color:var(--tool-text); white-space:nowrap; }
+.rate { font-family:var(--mono); font-weight:700; white-space:nowrap; }
+.flag { display:inline-block; font-size:.72rem; font-weight:600; padding:1px 7px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2); margin-left:4px; vertical-align:1px; }
+.flag.verify { border-color:var(--warn); color:var(--warn); }
+.flag.ng { border-color:var(--bad); color:var(--bad); }
+.flag.mine { border-color:var(--tool); color:var(--tool-text); }
+.facts { margin:12px 0 4px; }
+.facts dt { font-size:.8rem; font-weight:600; color:var(--ink-3); }
+.facts dd { margin:2px 0 0; font-size:1.05rem; }
+.warns { margin:8px 0 12px; padding-left:18px; }
+.warns li { font-size:.88rem; color:var(--ink-2); margin:4px 0; }
+.warns li::marker { color:var(--warn); }
+.see { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; align-items:center; font-size:.82rem; color:var(--ink-3); }
+.see:empty { display:none; }
+.override { margin-top:14px; font-size:.9rem; }
+.override summary { cursor:pointer; color:var(--ink-2); margin-bottom:8px; }
+.digits { font-size:1rem; margin:10px 0 0; }
+.digits b { color:var(--tool-text); font-size:1.3rem; }
+.ovlist { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+.ovlist li { display:flex; gap:10px; align-items:center; justify-content:space-between; border:1px solid var(--line); border-radius:8px; padding:8px 12px; }
+table.rules td { vertical-align:top; }
+table.rules td:first-child { font-weight:600; width:38%; }
+@media (max-width:640px) { .row2 { grid-template-columns:1fr; } .result { flex-direction:column; } }
+@media print { .topbar, .hero, #find-form, .results, .override, .btnrow, .prose, .foot { display:none; } }

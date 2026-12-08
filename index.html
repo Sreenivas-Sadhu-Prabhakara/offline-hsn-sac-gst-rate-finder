@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Offline HSN/SAC + GST-rate finder · Open MSME</title>
+  <meta name="description" content="Search goods and services in plain words or Hindi names and get the HSN/SAC code, GST rate, CGST/SGST split and common misclassification warnings — works offline, no login.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:title" content="Offline HSN/SAC + GST-rate finder · Open MSME">
+  <meta property="og:description" content="Keyword-searchable HSN/SAC codes and GST rates with misclassification warnings — an offline-first web app for anyone raising GST invoices.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">HSN/SAC + GST rate</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Tax · India</div>
+        <h1>Offline HSN/SAC + GST-rate finder</h1>
+        <p class="lede">Type what you sell — in plain words or its Hindi name — and get the HSN or SAC code to print, the GST rate and its CGST/SGST or IGST split, and the mistakes people commonly make with that item. No login, and it keeps working without a connection.</p>
+        <div class="who">
+          <span class="pill">Shopkeepers, freelancers, small manufacturers</span>
+          <span class="pill reg">Rule 46 CGST Rules · Notification 78/2020-CT</span>
+          <span class="pill" id="offline-pill">Checking offline support…</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <p class="note asof">Rates are compiled from the GST rate schedules as rationalised with effect from <strong>22 September 2025</strong>. Rates change by notification — <strong>check current rules</strong> before you invoice, and use <em>Override rate</em> to correct any entry. Entries marked <span class="flag verify">confirm</span> are ones to verify first.</p>
+
+      <div class="cols calc">
+        <section class="card" aria-labelledby="h-find">
+          <h2 id="h-find">Find a code</h2>
+          <form id="find-form" role="search">
+            <div class="field">
+              <label for="q">Item, service or code <span class="hint">e.g. ghee, packaged atta, chappal, salon, 0405, 9963</span></label>
+              <div class="searchrow">
+                <input type="text" id="q" autocomplete="off" spellcheck="false">
+                <button class="btn primary" type="submit">Search</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="lbl" id="kind-l">Show</span>
+              <div class="seg" role="group" aria-labelledby="kind-l">
+                <button type="button" data-kind="all" aria-pressed="true">All</button>
+                <button type="button" data-kind="g" aria-pressed="false">Goods (HSN)</button>
+                <button type="button" data-kind="s" aria-pressed="false">Services (SAC)</button>
+              </div>
+            </div>
+          </form>
+          <p class="fine" id="find-status" role="status" aria-live="polite">Search by what the item is and how it is sold — loose or packed, fresh or dried.</p>
+          <ol class="results" id="results"></ol>
+        </section>
+
+        <section class="card sticky" aria-labelledby="h-line">
+          <h2 id="h-line">Invoice line</h2>
+          <p class="fine" id="line-empty">Pick a result to see the code to print, the rate and the tax on one invoice line.</p>
+          <div id="line" hidden>
+            <div class="result-primary">
+              <div class="k" id="l-name">—</div>
+              <div class="v" id="l-rate">—</div>
+              <div class="sub" id="l-sub">—</div>
+            </div>
+            <dl class="facts">
+              <dt id="l-code-k">Code to print</dt><dd><span class="code" id="l-code">—</span> <span class="fine inline" id="l-code-note"></span></dd>
+            </dl>
+            <p class="fine" id="l-note"></p>
+            <ul class="warns" id="l-warns"></ul>
+            <div class="see" id="l-see"></div>
+
+            <div class="row2">
+              <div class="field">
+                <label for="unit"><span id="unit-l">Taxable value per unit</span> <span class="hint">after discount</span></label>
+                <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="unit" inputmode="decimal" autocomplete="off" value="1000"></div>
+              </div>
+              <div class="field">
+                <label for="qty">Quantity</label>
+                <div class="inp"><input type="text" id="qty" inputmode="decimal" autocomplete="off" value="1"></div>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <span class="lbl" id="sup-l">Place of supply</span>
+                <div class="seg" role="group" aria-labelledby="sup-l">
+                  <button type="button" data-inter="0" aria-pressed="true">Same state</button>
+                  <button type="button" data-inter="1" aria-pressed="false">Other state</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cess">Cess % <span class="hint">if any — check current rules</span></label>
+                <div class="inp has-suf"><input type="text" id="cess" inputmode="decimal" autocomplete="off" value="0"><span class="suf">%</span></div>
+              </div>
+            </div>
+            <p class="fine bad" id="line-error" role="alert"></p>
+            <table class="breakdown" id="l-table">
+              <caption class="sr">Tax on this line</caption>
+              <tbody id="l-body"></tbody>
+            </table>
+            <div class="btnrow">
+              <button class="btn ghost" id="copy" type="button">Copy line text</button>
+              <span class="fine inline" id="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <details class="override">
+              <summary>Override rate for this item</summary>
+              <div class="searchrow">
+                <div class="inp has-suf grow"><input type="text" id="ov" inputmode="decimal" autocomplete="off" aria-label="Your rate in percent"><span class="suf">%</span></div>
+                <button class="btn ghost small" id="ov-save" type="button">Save</button>
+                <button class="btn ghost small" id="ov-clear" type="button">Use listed rate</button>
+              </div>
+              <p class="fine bad" id="ov-error" role="alert"></p>
+              <p class="fine">Saved in this browser only. An override replaces both slabs of a value-dependent rate.</p>
+            </details>
+          </div>
+        </section>
+      </div>
+
+      <div class="cols calc block">
+        <section class="card" aria-labelledby="h-digits">
+          <h2 id="h-digits">How many digits must you print?</h2>
+          <div class="field">
+            <label for="aato">Your aggregate turnover in the previous financial year</label>
+            <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="aato" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,20,00,000"></div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="b2-l">This invoice is to</span>
+            <div class="seg" role="group" aria-labelledby="b2-l">
+              <button type="button" data-b2b="1" aria-pressed="true">Registered buyer (B2B)</button>
+              <button type="button" data-b2b="0" aria-pressed="false">Unregistered buyer (B2C)</button>
+            </div>
+          </div>
+          <p class="fine bad" id="aato-error" role="alert"></p>
+          <p class="digits" id="digits-out" aria-live="polite">Enter your turnover to see whether 4 or 6 digits are required.</p>
+        </section>
+
+        <section class="card" aria-labelledby="h-params">
+          <h2 id="h-params">Value thresholds <span class="hint">check current rules</span></h2>
+          <p class="fine">Some rates switch at a value per piece, pair, day or ticket. These are the limits as we understand them from the September 2025 changes — edit them if a newer notification moves them.</p>
+          <div id="params"></div>
+          <p class="fine bad" id="params-error" role="alert"></p>
+          <div class="btnrow"><button class="btn ghost small" id="params-reset" type="button">Restore listed limits</button></div>
+        </section>
+      </div>
+
+      <section class="card block" aria-labelledby="h-ov">
+        <h2 id="h-ov">Your rate overrides</h2>
+        <p class="fine" id="ov-empty">None. When a notification changes a rate before this tool is updated, override it from the invoice line panel.</p>
+        <ul class="ovlist" id="ov-list"></ul>
+        <div class="btnrow"><button class="btn ghost small" id="ov-clear-all" type="button" hidden>Clear all overrides</button></div>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>Your words are matched against a starter list of about 150 everyday goods and services, with Hindi and trade names as keywords. Typing digits instead searches by code: <code>0405</code> finds butter and ghee, and an 8-digit tariff line like <code>04059020</code> finds the 6-digit subheading it sits under.</p>
+        <p>Each entry carries the 4-digit HSN heading or SAC group, the 6-digit subheading where we list one, the GST rate, and warnings about the mistakes people make with that item — the same item loose and packed, fresh and dried, or two products under one code at different rates.</p>
+        <p>On an intra-state supply the rate is split equally into <strong>CGST</strong> and <strong>SGST/UTGST</strong>; on an inter-state supply the whole rate is <strong>IGST</strong>. Tax is worked out in whole paise, rounded half-up per tax head, so the figures match what you would write by hand.</p>
+
+        <h2>Common mistakes this tool flags</h2>
+        <ul>
+          <li><strong>Loose versus pre-packaged and labelled.</strong> Rice, atta, dal and curd are nil-rated loose and 5% when pre-packaged and labelled.</li>
+          <li><strong>Same code, different rate.</strong> Sanitary napkins and diapers share 961900; fresh and dried mango share 080450. The code alone does not decide the rate.</li>
+          <li><strong>Value-dependent rates.</strong> Garments and footwear switch rate on the sale value per piece or pair; hotel rooms on the value per unit per day.</li>
+          <li><strong>Without ITC.</strong> Restaurant, salon and gym rates of 5% apply only if you do not claim input tax credit.</li>
+          <li><strong>Outside GST.</strong> Petrol, diesel, ATF and alcoholic liquor for human consumption are not taxed under GST — do not put a GST rate on them.</li>
+          <li><strong>Composite supplies.</strong> Parts and labour billed together as one repair job are taxed at the rate of the principal supply.</li>
+        </ul>
+
+        <h2>The rules it implements</h2>
+        <table class="breakdown rules">
+          <thead><tr><th>Rule</th><th>What the tool does with it</th></tr></thead>
+          <tbody>
+            <tr><td>Section 31 CGST Act, 2017 and Rule 46 CGST Rules, 2017</td><td>A tax invoice carries the HSN code for goods or the accounting code for services, the rate and the tax amounts.</td></tr>
+            <tr><td>Notification No. 78/2020-Central Tax</td><td>Digits required by aggregate turnover of the previous year: up to ₹5 crore, 4 digits (may be omitted on invoices to unregistered buyers); above ₹5 crore, 6 digits.</td></tr>
+            <tr><td>Notification No. 1/2017-Central Tax (Rate) and No. 11/2017-Central Tax (Rate), as amended</td><td>The goods and services rate schedules the listed rates come from, including the rationalisation effective 22 September 2025.</td></tr>
+            <tr><td>Section 9(1) and 9(2) CGST Act</td><td>Alcoholic liquor for human consumption, and petrol, diesel, ATF, natural gas and crude until notified, are shown as outside GST.</td></tr>
+            <tr><td>Section 8 CGST Act</td><td>Composite-supply warning on repair and similar mixed jobs.</td></tr>
+          </tbody>
+        </table>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; limits</summary>
+          <p>This is a <strong>starter list</strong>, not the full tariff. If your item is not here, find it in the Customs Tariff (First Schedule) for goods or the SAC scheme for services, then use the nearest entry only as a guide.</p>
+          <p>Where only the 4-digit heading is listed and you need 6 digits, the tool says so instead of guessing a subheading.</p>
+          <p>A value-dependent rate assumes the value you type is the taxable value <strong>per piece, pair, day or ticket</strong>. Until you type one, the lower slab is shown.</p>
+          <p>Cess and other levies on tobacco and pan masala changed in 2025–26 and are not built in — enter any cess yourself.</p>
+          <p>Your turnover, thresholds and overrides are saved in this browser only (local storage). Nothing is sent anywhere.</p>
+        </details>
+
+        <div class="note">A lookup aid, not a ruling. Classification can turn on facts this tool cannot see — when the tax is material, confirm with the notification text or your tax adviser.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/finder.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

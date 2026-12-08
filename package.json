@@ -1,0 +1,6 @@
+{
+  "name": "offline-hsn-sac-gst-rate-finder",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}
