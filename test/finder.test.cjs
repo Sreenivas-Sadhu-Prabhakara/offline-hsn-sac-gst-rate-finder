@@ -154,3 +154,30 @@ test("summary line for copying onto an invoice", () => {
   assert.match(F.summary(r, F.rateFor(r, null, {}, {}), true), /SAC 996331 — GST 5% \(IGST 5%\) — without ITC$/);
   assert.match(F.summary(F.byId("liquor"), F.rateFor(F.byId("liquor"), null, {}, {}), false), /outside GST$/);
 });
+
+test("nil / 5% food entries carry the 25 kg or 25 litre limit", () => {
+  const packed = D.ENTRIES.filter((e) => /-pack$/.test(e.id)), loose = D.ENTRIES.filter((e) => /-loose$/.test(e.id) || e.id === "besan");
+  assert.equal(packed.length, 4); assert.equal(loose.length, 5);
+  for (const e of packed) { assert.equal(e.r, 500); assert.match(e.n, /up to 25 kg/); }
+  for (const e of loose) { assert.equal(e.r, 0); assert.match(e.n, /above 25 kg/); }
+  for (const e of packed.concat(loose)) assert.match(e.w.join(" "), /25 kg or 25 litre or less/);
+  assert.deepEqual(F.search("rice bag").results.slice(0, 2).map((x) => x.entry.id), ["rice-loose", "rice-pack"]);
+  assert.equal(top("packaged dal"), "pulses-pack");
+  assert.equal(top("packaged rice"), "rice-pack");
+});
+
+test("delivery shows both the courier rate and the e-commerce rate of 1 November 2026", () => {
+  const ids = F.search("delivery").results.map((x) => x.entry.id);
+  assert.ok(ids.indexOf("courier") >= 0 && ids.indexOf("courier") < 2);
+  assert.ok(ids.indexOf("delivery-app") >= 0 && ids.indexOf("delivery-app") < 2);
+  assert.equal(F.byId("courier").r, 1800);
+  const r = F.rateFor(F.byId("delivery-app"), null, {}, {});
+  assert.equal(r.bp, 500); assert.equal(r.itc, false);
+  assert.match(F.byId("delivery-app").note, /From 1 November 2026/);
+});
+
+test("pan masala: 40% with its start date and the rate before it", () => {
+  const e = F.byId("panmasala");
+  assert.equal(e.r, 4000);
+  assert.match(e.note, /from 1 February 2026\. Up to 31 January 2026 it was 28% plus cess/);
+});

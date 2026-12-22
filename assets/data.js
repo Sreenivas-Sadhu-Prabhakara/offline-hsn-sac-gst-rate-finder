@@ -1,6 +1,12 @@
 /* Starter GST rate data for the offline HSN/SAC + GST-rate finder.
    Compiled from the GST rate schedules as rationalised with effect from 22 September 2025
-   (56th GST Council meeting). Rates change by notification: every rate here can be overridden in
+   (56th GST Council meeting): Notification 9/2025-CT(Rate) for goods, 10/2025 for exempt goods,
+   11/2017 as amended for services. Later amendments, checked on 22 December 2026:
+     19/2025, from 1 Feb 2026: pan masala and most tobacco 40%, before that 28% plus cess
+     01/2026, from 1 May 2026: new tariff lines inside heading 2202, no listed rate moves
+     02/2026, from 1 Nov 2026: tractor-tyre retreads and seaweed fertiliser, not listed here
+     06/2026 and 09/2026, from 1 Nov 2026: delivery through or for an e-commerce operator 5%
+   Rates change by notification: every rate here can be overridden in
    the tool, and entries marked v:true are ones you should confirm against the current notification
    before you rely on them. Plain-language names and keywords are ours, not the legal text.
 
@@ -21,15 +27,16 @@
     cinema: { label: "Cinema tickets — 5% up to this ticket price", def: 10000, per: "per ticket" }
   };
 
-  var PACK = "Loose (not pre-packaged and labelled) is nil; the same item pre-packaged and labelled for retail sale is 5%. The labelling rules under the Legal Metrology Act decide which applies — check current rules.";
+  // Notification 10/2025-CT(Rate), from 22 September 2025: the 5% covers packs of not more than 25 kg or 25 litre.
+  var PACK = "5% applies only to a pack of 25 kg or 25 litre or less that is pre-packaged and labelled for retail sale. Loose goods are nil, and so is a sealed, labelled bag above 25 kg or 25 litre (26, 30 or 50 kg).";
 
   var E = [
     // ---- dairy, eggs, honey
     { id: "milk", t: "g", c: "0401", n: "Milk — fresh, pasteurised or UHT", k: ["milk", "doodh", "dudh", "uht", "tetra", "toned", "pasteurised"], r: 0,
       w: ["Flavoured milk and milk-based drinks are not 0401 — they are beverages under 2202 and taxed differently.", "Condensed milk and milk powder are 0402, not 0401."], see: ["condensed", "plantmilk"] },
     { id: "condensed", t: "g", c: "0402", n: "Condensed milk, milk powder", k: ["condensed", "milkmaid", "milk powder", "dairy whitener", "skimmed"], r: 500, v: true, see: ["milk"] },
-    { id: "curd-loose", t: "g", c: "0403", n: "Curd, lassi, buttermilk — loose", k: ["curd", "dahi", "lassi", "buttermilk", "chaas", "chhach", "yoghurt"], r: 0, v: true, w: [PACK], see: ["curd-pack"] },
-    { id: "curd-pack", t: "g", c: "0403", n: "Curd, lassi, buttermilk — pre-packaged and labelled", k: ["curd", "dahi", "lassi", "buttermilk", "chaas", "packaged", "yoghurt"], r: 500, v: true, w: [PACK], see: ["curd-loose"] },
+    { id: "curd-loose", t: "g", c: "0403", n: "Curd, lassi, buttermilk — loose, or above 25 kg or litre", k: ["curd", "dahi", "lassi", "buttermilk", "chaas", "chhach", "yoghurt"], r: 0, v: true, w: [PACK], see: ["curd-pack"] },
+    { id: "curd-pack", t: "g", c: "0403", n: "Curd, lassi, buttermilk — pre-packaged and labelled, up to 25 kg or litre", k: ["curd", "dahi", "lassi", "buttermilk", "chaas", "packaged", "yoghurt"], r: 500, v: true, w: [PACK], see: ["curd-loose"] },
     { id: "butter", t: "g", c: "0405", c6: "040510", n: "Butter", k: ["butter", "makhan", "makkhan"], r: 500 },
     { id: "ghee", t: "g", c: "0405", c6: "040590", n: "Ghee", k: ["ghee", "ghi", "clarified butter", "desi ghee"], r: 500,
       w: ["Vanaspati (hydrogenated vegetable oil) is not ghee — it is under Chapter 15."] },
@@ -49,8 +56,8 @@
     { id: "veg", t: "g", c: "0709", n: "Other fresh vegetables (greens, gourds, chillies)", k: ["vegetable", "sabzi", "sabji", "palak", "spinach", "bhindi", "okra", "gourd", "lauki", "green chilli", "mirchi", "brinjal", "baingan"], r: 0,
       w: ["Frozen vegetables are 0710 and not nil-rated."], see: ["frozen-veg"] },
     { id: "frozen-veg", t: "g", c: "0710", n: "Frozen vegetables (frozen peas, mixed veg)", k: ["frozen", "frozen peas", "matar", "mixed vegetable"], r: 500, v: true, see: ["veg", "potato"] },
-    { id: "pulses-loose", t: "g", c: "0713", n: "Dried pulses (dal) — loose", k: ["dal", "daal", "pulses", "lentil", "chana", "moong", "toor", "arhar", "urad", "masoor", "rajma"], r: 0, w: [PACK], see: ["pulses-pack"] },
-    { id: "pulses-pack", t: "g", c: "0713", n: "Dried pulses (dal) — pre-packaged and labelled", k: ["dal", "daal", "pulses", "lentil", "packaged", "branded"], r: 500, w: [PACK], see: ["pulses-loose"] },
+    { id: "pulses-loose", t: "g", c: "0713", n: "Dried pulses (dal) — loose, or bags above 25 kg", k: ["dal", "daal", "pulses", "lentil", "chana", "moong", "toor", "arhar", "urad", "masoor", "rajma"], r: 0, w: [PACK], see: ["pulses-pack"] },
+    { id: "pulses-pack", t: "g", c: "0713", n: "Dried pulses (dal) — pre-packaged and labelled, up to 25 kg", k: ["dal", "daal", "pulses", "lentil", "packaged", "branded"], r: 500, w: [PACK], see: ["pulses-loose"] },
     { id: "coconut", t: "g", c: "0801", n: "Coconuts — fresh (incl. tender coconut)", k: ["coconut", "nariyal", "tender coconut", "elaneer"], r: 0,
       w: ["Copra (dried coconut kernel) is 1203 and taxed; coconut oil is Chapter 15."], see: ["copra", "coconut-oil"] },
     { id: "copra", t: "g", c: "1203", n: "Copra (dried coconut kernel)", k: ["copra", "dry coconut", "khopra", "kopra"], r: 500, see: ["coconut"] },
@@ -73,11 +80,11 @@
       w: ["Fresh (not dried) green chillies are vegetables and nil-rated."], see: ["veg"] },
     { id: "turmeric", t: "g", c: "0910", c6: "091030", n: "Turmeric — dried or powder (haldi)", k: ["turmeric", "haldi", "ginger", "adrak", "saunth"], r: 500,
       w: ["Fresh (raw, undried) turmeric and ginger are nil-rated; dried or powdered are 5%."] },
-    { id: "rice-loose", t: "g", c: "1006", c6: "100630", n: "Rice — loose", k: ["rice", "chawal", "basmati", "sona masoori", "kolam"], r: 0, w: [PACK], see: ["rice-pack"] },
-    { id: "rice-pack", t: "g", c: "1006", c6: "100630", n: "Rice — pre-packaged and labelled", k: ["rice", "chawal", "basmati", "packaged", "branded", "bag"], r: 500, w: [PACK], see: ["rice-loose"] },
-    { id: "atta-loose", t: "g", c: "1101", c6: "110100", n: "Wheat flour (atta, maida) — loose", k: ["atta", "aata", "wheat flour", "maida", "flour", "gehu", "chakki"], r: 0, w: [PACK], see: ["atta-pack"] },
-    { id: "atta-pack", t: "g", c: "1101", c6: "110100", n: "Wheat flour (atta, maida) — pre-packaged and labelled", k: ["atta", "aata", "wheat flour", "maida", "flour", "packaged", "branded"], r: 500, w: [PACK], see: ["atta-loose"] },
-    { id: "besan", t: "g", c: "1106", n: "Besan (gram flour) — loose", k: ["besan", "gram flour", "chickpea flour"], r: 0, w: [PACK] },
+    { id: "rice-loose", t: "g", c: "1006", c6: "100630", n: "Rice — loose, or bags above 25 kg", k: ["rice", "chawal", "basmati", "sona masoori", "kolam", "bag"], r: 0, w: [PACK], see: ["rice-pack"] },
+    { id: "rice-pack", t: "g", c: "1006", c6: "100630", n: "Rice — pre-packaged and labelled, up to 25 kg", k: ["rice", "chawal", "basmati", "packaged", "branded", "bag"], r: 500, w: [PACK], see: ["rice-loose"] },
+    { id: "atta-loose", t: "g", c: "1101", c6: "110100", n: "Wheat flour (atta, maida) — loose, or bags above 25 kg", k: ["atta", "aata", "wheat flour", "maida", "flour", "gehu", "chakki"], r: 0, w: [PACK], see: ["atta-pack"] },
+    { id: "atta-pack", t: "g", c: "1101", c6: "110100", n: "Wheat flour (atta, maida) — pre-packaged and labelled, up to 25 kg", k: ["atta", "aata", "wheat flour", "maida", "flour", "packaged", "branded"], r: 500, w: [PACK], see: ["atta-loose"] },
+    { id: "besan", t: "g", c: "1106", n: "Besan (gram flour) — loose, or bags above 25 kg", k: ["besan", "gram flour", "chickpea flour"], r: 0, w: [PACK] },
     { id: "salt", t: "g", c: "2501", n: "Common salt", k: ["salt", "namak", "rock salt", "sendha"], r: 0 },
     { id: "sugar", t: "g", c: "1701", c6: "170199", n: "Sugar (refined, cane)", k: ["sugar", "cheeni", "chini", "shakkar"], r: 500 },
     { id: "edible-oil", t: "g", c: "1508", n: "Edible oils — groundnut, mustard, sunflower, palm", k: ["oil", "tel", "groundnut oil", "mustard oil", "sarson", "sunflower oil", "palm oil", "refined oil", "edible oil", "cooking oil"], r: 500,
@@ -108,7 +115,7 @@
     { id: "namkeen", t: "g", c: "2106", c6: "210690", n: "Namkeen, bhujia, mixture", k: ["namkeen", "bhujia", "mixture", "farsan", "chivda", "sev", "snack"], r: 500,
       w: ["Potato chips and extruded snacks (kurkure-type) have separate entries under 2005 / 1904 — check your product."] },
     { id: "panmasala", t: "g", c: "2106", n: "Pan masala", k: ["pan masala", "paan masala", "gutka", "supari mix"], r: 4000, cess: true, v: true,
-      note: "Pan masala and tobacco carry additional levies besides GST whose structure changed in 2025–26 — check current rules and enter any cess yourself." },
+      note: "40% applies to supplies from 1 February 2026. Up to 31 January 2026 it was 28% plus cess: for an invoice of that time, override the rate to 28 and enter the cess. Pan masala and tobacco carry additional levies besides GST whose structure changed in 2025–26 — check current rules and enter any cess yourself." },
     { id: "water", t: "g", c: "2201", n: "Packaged drinking water", k: ["water", "pani", "bisleri", "mineral water", "packaged water", "jar"], r: 500, v: true, see: ["aerated"] },
     { id: "aerated", t: "g", c: "2202", c6: "220210", n: "Aerated / carbonated drinks with added sugar", k: ["cold drink", "soft drink", "soda", "cola", "aerated", "carbonated", "pepsi", "fizzy"], r: 4000,
       w: ["Fruit juice (2009) and packaged drinking water (2201) are different entries at lower rates.", "Caffeinated and carbonated fruit drinks are also in the 40% bracket — check current rules."], see: ["juice", "water"] },
@@ -233,7 +240,12 @@
     { id: "gta", t: "s", c: "9965", n: "Goods transport by road (GTA, with consignment note)", k: ["transport", "truck", "gta", "lorry", "freight", "transporter", "bilty"], r: 500, itc: false, v: true,
       note: "Applies to a goods transport agency issuing a consignment note. Who pays (forward or reverse charge) and the with-ITC alternative rate depend on current rules — check before invoicing.",
       w: ["A truck owner hiring out the vehicle without a consignment note is not a GTA."] },
-    { id: "courier", t: "s", c: "9968", c6: "996812", n: "Courier services", k: ["courier", "parcel", "delivery", "shipping"], r: 1800 },
+    { id: "courier", t: "s", c: "9968", c6: "996812", n: "Courier services", k: ["courier", "parcel", "delivery", "shipping"], r: 1800, see: ["delivery-app"] },
+    { id: "delivery-app", t: "s", c: "9968", n: "Delivery through an e-commerce app, or of goods sold through one", k: ["delivery", "app delivery", "delivery boy", "rider", "last mile", "e-commerce", "ecommerce"], r: 500, itc: false,
+      note: "From 1 November 2026 (Notifications 06/2026 and 09/2026-Central Tax (Rate)). For an earlier supply, check the rule of that time.",
+      w: ["If you deliver through an app and are not liable to register for GST, the app pays this tax. You charge none.",
+        "Courier and postal services are not in this entry. Courier stays at 18%.",
+        "Any other delivery, neither through an app nor of goods sold through one, is not in this entry either — confirm its rate."], see: ["courier"] },
     { id: "cab", t: "s", c: "9964", n: "Cab, taxi, radio taxi (passenger transport)", k: ["cab", "taxi", "auto rickshaw", "ride"], r: 500, itc: false, v: true },
     { id: "air", t: "s", c: "9964", n: "Air travel — economy class", k: ["air ticket", "flight", "airline", "economy"], r: 500, v: true },
     { id: "rent-commercial", t: "s", c: "9972", c6: "997212", n: "Renting of shop, office, godown", k: ["rent", "shop rent", "office rent", "godown", "warehouse", "lease", "kiraya", "commercial property"], r: 1800, see: ["rent-residential"] },
@@ -254,7 +266,7 @@
       w: ["Commission agents for agricultural produce can be exempt — check current rules."] }
   ];
 
-  var api = { PARAMS: PARAMS, ENTRIES: E, AS_OF: "2025-09-22" };
+  var api = { PARAMS: PARAMS, ENTRIES: E, AS_OF: "2026-11-01" };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GSTDATA = api;
 })(this);

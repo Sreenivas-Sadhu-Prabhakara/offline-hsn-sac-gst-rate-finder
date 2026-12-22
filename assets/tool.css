@@ -18,7 +18,7 @@
 .result .rm { font-size:.82rem; color:var(--ink-3); margin-top:2px; }
 .code { font-family:var(--mono); font-weight:700; color:var(--tool-text); white-space:nowrap; }
 .rate { font-family:var(--mono); font-weight:700; white-space:nowrap; }
-.flag { display:inline-block; font-size:.72rem; font-weight:600; padding:1px 7px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2); margin-left:4px; vertical-align:1px; }
+.flag { display:inline-block; font-size:.72rem; font-weight:600; padding:1px 7px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2); background:var(--surface); margin-left:4px; vertical-align:1px; }
 .flag.verify { border-color:var(--warn); color:var(--warn); }
 .flag.ng { border-color:var(--bad); color:var(--bad); }
 .flag.mine { border-color:var(--tool); color:var(--tool-text); }

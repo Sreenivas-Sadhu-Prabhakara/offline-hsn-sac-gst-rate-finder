@@ -18,7 +18,7 @@ Live: <https://sreenivas-sadhu-prabhakara.github.io/offline-hsn-sac-gst-rate-fin
   (other state), any cess you enter, and the tax on one invoice line in whole paise.
 - **Value-dependent rates**: garments and footwear (per piece / pair), hotel rooms (per unit per
   day) and cinema tickets switch rate at a value threshold. The thresholds are editable.
-- **Misclassification warnings** on each entry — loose versus pre-packaged and labelled, fresh
+- **Misclassification warnings** on each entry — loose versus pre-packaged and labelled (5% only up to 25 kg or 25 litre), fresh
   versus dried, two products under one code at different rates, "without ITC" rates, supplies
   outside GST, composite supplies — plus "often confused with" links to the neighbouring entry.
 - **Digits to print**: enter last year's aggregate turnover and whether the buyer is registered,
@@ -35,14 +35,19 @@ service providers — who needs a quick, trustworthy lookup without signing in t
 
 ## The named rules it implements
 
-| Rule | What the tool does with it |
-|------|----------------------------|
-| Section 31 CGST Act, 2017 and Rule 46 CGST Rules, 2017 | A tax invoice carries the HSN code / accounting code, rate and tax amounts. |
-| Notification No. 78/2020-Central Tax | Digits by aggregate turnover of the previous year: up to ₹5 crore, 4 digits (may be omitted on invoices to unregistered buyers); above ₹5 crore, 6 digits. |
-| Notification No. 1/2017-Central Tax (Rate) and No. 11/2017-Central Tax (Rate), as amended | The goods and services rate schedules the listed rates come from, including the rate rationalisation effective 22 September 2025. |
-| Section 9(1) and 9(2) CGST Act | Alcoholic liquor for human consumption, and petrol, diesel, ATF, natural gas and crude until notified, are shown as outside GST. |
-| Section 8 CGST Act | Composite-supply warning on repair and similar mixed jobs. |
-| Notification No. 13/2017-Central Tax (Rate) | Reverse-charge note on legal services supplied to a business entity. |
+Rates checked on 22 December 2026. The rates and their dates live in `assets/data.js`.
+
+| Rule | What the tool does with it | Source |
+|------|----------------------------|--------|
+| Section 31 CGST Act, 2017 and Rule 46 CGST Rules, 2017 | A tax invoice carries the HSN code / accounting code, rate and tax amounts. | |
+| Notification No. 78/2020-Central Tax | Digits by aggregate turnover of the previous year: up to ₹5 crore, 4 digits (may be omitted on invoices to unregistered buyers); above ₹5 crore, 6 digits. | |
+| Notification No. 9/2025-Central Tax (Rate), as amended | The goods rate schedule since 22 September 2025, in place of No. 1/2017. Pan masala: 40% from 1 February 2026, 28% plus cess up to 31 January 2026 (No. 19/2025). No listed rate moved with No. 01/2026 (1 May 2026, tariff lines inside 2202) or No. 02/2026 (1 November 2026). | [No. 01/2026](https://taxo.online/wp-content/uploads/2026/05/CTR-E-updated.pdf), [No. 02/2026](https://www.caalley.com/gst26/cgst-rate-notification-02.pdf) |
+| Notification No. 10/2025-Central Tax (Rate), as amended | Exempt goods since 22 September 2025. Rice, atta, dal, curd and similar are taxed at 5% only in pre-packaged and labelled packs of 25 kg or 25 litre or less; loose goods and larger bags are nil. | [Text of No. 10/2025 with its definition, clause (a)(ii)](https://taxguru.in/goods-and-service-tax/gst-exemption-list-updated-key-goods-tax-free-wef-22nd-sep-2.html) |
+| Notification No. 11/2017-Central Tax (Rate), as amended | The services rate schedule. Delivery through an e-commerce operator by a person not liable to register, or of goods sold through one, is 5% without input credit from 1 November 2026. Courier stays at 18%. | [No. 06/2026, serial 12(iii)](https://www.caalley.com/gst26/cgst-rate-notification-06.pdf) |
+| Section 9(5) CGST Act, Notification No. 17/2017 as amended by No. 09/2026 | For that delivery, the e-commerce operator pays the tax when the supplier is not liable to register. | [No. 09/2026](https://www.caalley.com/gst26/cgst-rate-notification-09.pdf) |
+| Section 9(1) and 9(2) CGST Act | Alcoholic liquor for human consumption, and petrol, diesel, ATF, natural gas and crude until notified, are shown as outside GST. | |
+| Section 8 CGST Act | Composite-supply warning on repair and similar mixed jobs. | |
+| Notification No. 13/2017-Central Tax (Rate) | Reverse-charge note on legal services supplied to a business entity. | |
 
 ## Install and run
 
@@ -71,12 +76,17 @@ wiring in `assets/app.js`, offline caching in `sw.js`.
 
 - **A starter list, not the tariff.** About 150 common items. If yours is not listed, look it up in
   the Customs Tariff (First Schedule) for goods or the SAC scheme for services.
-- **Rates as of 22 September 2025, check current rules.** Rates change by notification. Entries
+- **Rates as of 1 November 2026, check current rules.** The list started from the 22 September 2025
+  schedules. The text of Nos. 01, 02, 06 and 09 of 2026 was read on 22 December 2026; the pan masala
+  change of No. 19/2025 comes from tax guides, not from its own text.
+  Rates change by notification. Entries
   marked *confirm* are ones where we are less sure of the exact current entry or condition — verify
   them before relying on them. Every rate can be overridden in the tool.
 - **Value thresholds are parameters.** The ₹2,500 per piece/pair (garments, footwear), ₹7,500 per
   unit per day (hotels) and ₹100 per ticket (cinema) limits are our reading of the September 2025
   changes and are editable — check current rules.
+- **One rate per item, today's.** The tool has no invoice date. Where a rate changed since
+  September 2025 (pan masala, delivery) the entry says from when, and what to do for an older supply.
 - **No cess built in.** Cess and other levies on tobacco and pan masala changed in 2025–26; the tool
   does not list a rate for them. Enter any cess yourself.
 - **6-digit codes only where we list them.** Many entries carry only the 4-digit heading; the tool
