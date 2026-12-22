@@ -1,7 +1,7 @@
 /* Offline-first: precache the whole app, serve from cache, refresh the cache in the background.
    Bump VERSION whenever a file below changes so old caches are dropped. */
 "use strict";
-var VERSION = "hsnfinder-v1";
+var VERSION = "hsnfinder-v2";
 var FILES = ["./", "index.html", "manifest.webmanifest", "assets/style.css", "assets/accent.css", "assets/tool.css",
   "assets/theme-init.js", "assets/ui.js", "assets/data.js", "assets/finder.js", "assets/app.js", "assets/favicon.svg"];
 
