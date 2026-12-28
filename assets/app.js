@@ -102,6 +102,7 @@
     $("ov").value = st.overrides[e.id] != null ? String(st.overrides[e.id] / 100) : "";
     $("ov-error").textContent = "";
     $("copy-status").textContent = "";
+    $("cess").value = "0"; // a cess belongs to the item it was typed for
     if (e.slab) {
       var lim = params()[e.slab.p];
       $("unit").value = plain(lim); // start at the limit so both sides of the switch are one edit away
@@ -168,7 +169,8 @@
       });
     }
 
-    $("unit-l").textContent = e.slab ? "Taxable value " + D.PARAMS[e.slab.p].per : "Taxable value per unit";
+    $("unit-l").textContent = e.slab ? "Taxable value " + D.PARAMS[e.slab.p].per : e.unit || "Taxable value per unit";
+    $("unit-h").hidden = !!e.unit; // a value fixed by rule (pan masala's retail price) takes no discount
     $("line-error").textContent = errs.join(" ");
     var body = $("l-body");
     body.textContent = "";

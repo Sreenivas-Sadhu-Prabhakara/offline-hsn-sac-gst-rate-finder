@@ -156,8 +156,8 @@ test("summary line for copying onto an invoice", () => {
 });
 
 test("nil / 5% food entries carry the 25 kg or 25 litre limit", () => {
-  const packed = D.ENTRIES.filter((e) => /-pack$/.test(e.id)), loose = D.ENTRIES.filter((e) => /-loose$/.test(e.id) || e.id === "besan");
-  assert.equal(packed.length, 4); assert.equal(loose.length, 5);
+  const packed = D.ENTRIES.filter((e) => /-pack$/.test(e.id) || e.id === "honey"), loose = D.ENTRIES.filter((e) => /-loose$/.test(e.id) || e.id === "besan");
+  assert.equal(packed.length, 7); assert.equal(loose.length, 7);
   for (const e of packed) { assert.equal(e.r, 500); assert.match(e.n, /up to 25 kg/); }
   for (const e of loose) { assert.equal(e.r, 0); assert.match(e.n, /above 25 kg/); }
   for (const e of packed.concat(loose)) assert.match(e.w.join(" "), /25 kg or 25 litre or less/);
@@ -179,5 +179,49 @@ test("delivery shows both the courier rate and the e-commerce rate of 1 November
 test("pan masala: 40% with its start date and the rate before it", () => {
   const e = F.byId("panmasala");
   assert.equal(e.r, 4000);
-  assert.match(e.note, /from 1 February 2026\. Up to 31 January 2026 it was 28% plus cess/);
+  assert.match(e.note, /from 1 February 2026,/);
+  assert.match(e.note, /Up to 31 January 2026 it was 28% plus cess/);
+});
+
+test("pan masala: taxed on the printed retail price (Rule 31D), and gutka is not its code", () => {
+  const e = F.byId("panmasala");
+  assert.match(e.unit, /retail price × 100 ÷ 140/i);
+  // ₹10 pack: 10 × 40 / 140 = 2.857, on a value of 7.143
+  const t = F.taxLine(714n, e.r, true, 0);
+  assert.equal(t.igst, 286n); assert.equal(t.total, 1000n);
+  assert.match(e.note, /₹10 pack has a value of ₹7\.14 and tax of ₹2\.86/);
+  assert.ok(!e.cess, "GST compensation cess ended on 31 January 2026");
+  assert.match(F.search("gutka").results[0].entry.w.join(" "), /2403/);
+});
+
+test("entries put right against the consolidated goods chart of the exempt and 5% lists", () => {
+  assert.equal(F.byId("frozen-veg").r, 0);           // 0710, exempt list serial 36
+  assert.equal(top("frozen peas"), "frozen-veg");
+  assert.match(F.byId("veg").w.join(" "), /nil too/);
+  assert.equal(top("yoghurt"), "curd-pack");         // yoghurt is 5% loose or packed
+  assert.deepEqual(F.search("besan").results.slice(0, 2).map((x) => x.entry.r), [0, 500]);
+  assert.deepEqual(F.search("honey").results.slice(0, 2).map((x) => x.entry.r).sort(), [0, 500]);
+  assert.match(F.byId("coffee").w.join(" "), /not roasted are nil/);
+  assert.match(F.byId("juice").w.join(" "), /5%: tariff line 2202 99 21 or 2202 99 29 from 1 May 2026/); // No. 01/2026 renumbered serial 150
+});
+
+test("poha and murmura: nil loose, 5% in a labelled pack, never only the cornflakes rate", () => {
+  for (const q of ["poha", "murmura"]) {
+    const top2 = F.search(q).results.slice(0, 2).map((x) => x.entry);
+    assert.deepEqual(top2.map((e) => e.r).sort((a, b) => a - b), [0, 500], q);
+    assert.ok(top2.every((e) => /^poha-/.test(e.id)), q);
+  }
+});
+
+test("a value fixed by rule hides the 'after discount' hint", () => {
+  const src = require("node:fs").readFileSync(require("node:path").join(__dirname, "../assets/app.js"), "utf8");
+  assert.match(src, /\$\("unit-h"\)\.hidden = !!e\.unit;/);
+  assert.ok(F.byId("panmasala").unit, "pan masala carries its own value label");
+});
+
+test("app delivery names both conditions of No. 06/2026, so a registered rider is not told 5% by default", () => {
+  const e = F.byId("delivery-app");
+  assert.match(e.n, /not liable to register/);
+  assert.match(e.n, /goods sold through an app/);
+  assert.match(e.w.join(" "), /liable to register, your delivery through an app is in this entry only when the goods were sold/);
 });

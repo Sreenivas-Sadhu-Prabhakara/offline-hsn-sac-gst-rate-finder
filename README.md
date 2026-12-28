@@ -42,9 +42,10 @@ Rates checked on 22 December 2026. The rates and their dates live in `assets/dat
 | Section 31 CGST Act, 2017 and Rule 46 CGST Rules, 2017 | A tax invoice carries the HSN code / accounting code, rate and tax amounts. | |
 | Notification No. 78/2020-Central Tax | Digits by aggregate turnover of the previous year: up to ₹5 crore, 4 digits (may be omitted on invoices to unregistered buyers); above ₹5 crore, 6 digits. | |
 | Notification No. 9/2025-Central Tax (Rate), as amended | The goods rate schedule since 22 September 2025, in place of No. 1/2017. Pan masala: 40% from 1 February 2026, 28% plus cess up to 31 January 2026 (No. 19/2025). No listed rate moved with No. 01/2026 (1 May 2026, tariff lines inside 2202) or No. 02/2026 (1 November 2026). | [No. 01/2026](https://taxo.online/wp-content/uploads/2026/05/CTR-E-updated.pdf), [No. 02/2026](https://www.caalley.com/gst26/cgst-rate-notification-02.pdf) |
-| Notification No. 10/2025-Central Tax (Rate), as amended | Exempt goods since 22 September 2025. Rice, atta, dal, curd and similar are taxed at 5% only in pre-packaged and labelled packs of 25 kg or 25 litre or less; loose goods and larger bags are nil. | [Text of No. 10/2025 with its definition, clause (a)(ii)](https://taxguru.in/goods-and-service-tax/gst-exemption-list-updated-key-goods-tax-free-wef-22nd-sep-2.html) |
+| Notification No. 10/2025-Central Tax (Rate), as amended | Exempt goods since 22 September 2025. Rice, atta, besan, dal, curd, honey and similar are taxed at 5% only in pre-packaged and labelled packs of 25 kg or 25 litre or less; loose goods and larger bags are nil. A sack holding several such packs is 5%. Frozen vegetables are nil. | [Text of No. 10/2025 with its definition, clause (a)(ii)](https://taxguru.in/goods-and-service-tax/gst-exemption-list-updated-key-goods-tax-free-wef-22nd-sep-2.html); [FAQ of July 2022, question 4, on sacks of retail packs](https://gstcouncil.gov.in/sites/default/files/2024-02/faqs_gst_prepackaged.pdf) |
 | Notification No. 11/2017-Central Tax (Rate), as amended | The services rate schedule. Delivery through an e-commerce operator by a person not liable to register, or of goods sold through one, is 5% without input credit from 1 November 2026. Courier stays at 18%. | [No. 06/2026, serial 12(iii)](https://www.caalley.com/gst26/cgst-rate-notification-06.pdf) |
 | Section 9(5) CGST Act, Notification No. 17/2017 as amended by No. 09/2026 | For that delivery, the e-commerce operator pays the tax when the supplier is not liable to register. | [No. 09/2026](https://www.caalley.com/gst26/cgst-rate-notification-09.pdf) |
+| Rule 31D CGST Rules, 2017, inserted by No. 20/2025-Central Tax | From 1 February 2026 the taxable value of pan masala is the printed retail price less the tax in it: price × 100 ÷ 140. The entry says so and names it beside the value box; you work it out. GST compensation cess ended the day before. | [Text of No. 20/2025](https://taxguru.in/goods-and-service-tax/cbic-notifies-rules-rsp-based-valuation-pan-masala-tobacco.html), [end of the cess](https://www.businesstoday.in/personal-finance/tax/story/tobacco-tax-regime-from-february-1-excise-duty-health-cess-replace-gst-compensation-levy-513811-2026-01-31) |
 | Section 9(1) and 9(2) CGST Act | Alcoholic liquor for human consumption, and petrol, diesel, ATF, natural gas and crude until notified, are shown as outside GST. | |
 | Section 8 CGST Act | Composite-supply warning on repair and similar mixed jobs. | |
 | Notification No. 13/2017-Central Tax (Rate) | Reverse-charge note on legal services supplied to a business entity. | |
@@ -77,8 +78,11 @@ wiring in `assets/app.js`, offline caching in `sw.js`.
 - **A starter list, not the tariff.** About 150 common items. If yours is not listed, look it up in
   the Customs Tariff (First Schedule) for goods or the SAC scheme for services.
 - **Rates as of 1 November 2026, check current rules.** The list started from the 22 September 2025
-  schedules. The text of Nos. 01, 02, 06 and 09 of 2026 was read on 22 December 2026; the pan masala
-  change of No. 19/2025 comes from tax guides, not from its own text.
+  schedules. The text of Nos. 01, 02, 06 and 09 of 2026 was read on 22 December 2026. On the same day every goods
+  entry was compared with the
+  [consolidated goods chart of the West Bengal tax department](https://comtax.wb.gov.in/GST/GST_PPU/CONSOLIDATED%20GST%20RATE%20CHART%20OF%20GOODS_20260416.pdf),
+  amended to 31 March 2026, which also gives the pan masala dates of No. 19/2025. The services
+  entries were not compared one by one.
   Rates change by notification. Entries
   marked *confirm* are ones where we are less sure of the exact current entry or condition — verify
   them before relying on them. Every rate can be overridden in the tool.
@@ -87,8 +91,8 @@ wiring in `assets/app.js`, offline caching in `sw.js`.
   changes and are editable — check current rules.
 - **One rate per item, today's.** The tool has no invoice date. Where a rate changed since
   September 2025 (pan masala, delivery) the entry says from when, and what to do for an older supply.
-- **No cess built in.** Cess and other levies on tobacco and pan masala changed in 2025–26; the tool
-  does not list a rate for them. Enter any cess yourself.
+- **No cess built in.** GST compensation cess on pan masala ended on 31 January 2026. For an older
+  invoice, enter the cess yourself.
 - **6-digit codes only where we list them.** Many entries carry only the 4-digit heading; the tool
   tells you when your turnover needs 6 digits and the subheading must come from the tariff. It does
   not list 8-digit tariff lines.

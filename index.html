@@ -89,7 +89,7 @@
 
             <div class="row2">
               <div class="field">
-                <label for="unit"><span id="unit-l">Taxable value per unit</span> <span class="hint">after discount</span></label>
+                <label for="unit"><span id="unit-l">Taxable value per unit</span> <span class="hint" id="unit-h">after discount</span></label>
                 <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="unit" inputmode="decimal" autocomplete="off" value="1000"></div>
               </div>
               <div class="field">
@@ -175,7 +175,7 @@
 
         <h2>Common mistakes this tool flags</h2>
         <ul>
-          <li><strong>Loose versus pre-packaged and labelled.</strong> Rice, atta, dal and curd are 5% in a pre-packaged and labelled pack of 25 kg or 25 litre or less. They are nil loose, and nil in a bag above 25 kg.</li>
+          <li><strong>Loose versus pre-packaged and labelled.</strong> Rice, atta, besan, dal, curd and honey are 5% in a pre-packaged and labelled pack of 25 kg or 25 litre or less. They are nil loose, and nil in a bag above 25 kg.</li>
           <li><strong>Same code, different rate.</strong> Sanitary napkins and diapers share 961900; fresh and dried mango share 080450. The code alone does not decide the rate.</li>
           <li><strong>Value-dependent rates.</strong> Garments and footwear switch rate on the sale value per piece or pair; hotel rooms on the value per unit per day.</li>
           <li><strong>Without ITC.</strong> Restaurant, salon and gym rates of 5% apply only if you do not claim input tax credit.</li>
@@ -192,6 +192,7 @@
             <tr><td>Notification No. 9/2025-Central Tax (Rate), as amended</td><td>The goods rate schedule since 22 September 2025. It replaced No. 1/2017.</td></tr>
             <tr><td>Notification No. 10/2025-Central Tax (Rate), as amended</td><td>The list of exempt goods since 22 September 2025, with the 25 kg or 25 litre limit on taxed retail packs.</td></tr>
             <tr><td>Notification No. 11/2017-Central Tax (Rate), as amended</td><td>The services rate schedule. No. 06/2026 added the 5% rate for delivery through or for an e-commerce operator from 1 November 2026.</td></tr>
+            <tr><td>Rule 31D CGST Rules, 2017 (No. 20/2025-Central Tax)</td><td>From 1 February 2026 pan masala is valued by its printed retail price. The entry says how to work out the value; the tool does not do it for you.</td></tr>
             <tr><td>Section 9(1) and 9(2) CGST Act</td><td>Alcoholic liquor for human consumption, and petrol, diesel, ATF, natural gas and crude until notified, are shown as outside GST.</td></tr>
             <tr><td>Section 8 CGST Act</td><td>Composite-supply warning on repair and similar mixed jobs.</td></tr>
           </tbody>
@@ -202,7 +203,7 @@
           <p>This is a <strong>starter list</strong>, not the full tariff. If your item is not here, find it in the Customs Tariff (First Schedule) for goods or the SAC scheme for services, then use the nearest entry only as a guide.</p>
           <p>Where only the 4-digit heading is listed and you need 6 digits, the tool says so instead of guessing a subheading.</p>
           <p>A value-dependent rate assumes the value you type is the taxable value <strong>per piece, pair, day or ticket</strong>. Until you type one, the lower slab is shown.</p>
-          <p>Pan masala is listed at 40%, the rate from 1 February 2026. Up to 31 January 2026 it was 28% plus cess. Cess and other levies on tobacco and pan masala are not built in — enter any cess yourself.</p>
+          <p>Pan masala is listed at 40%, the rate from 1 February 2026. Since that date its taxable value is the printed retail price × 100 ÷ 140, not the sale price: type that value yourself. Up to 31 January 2026 it was 28% plus cess. Cess is not built in — enter any cess yourself.</p>
           <p>Your turnover, thresholds and overrides are saved in this browser only (local storage). Nothing is sent anywhere.</p>
         </details>
 

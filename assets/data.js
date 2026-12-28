@@ -6,6 +6,8 @@
      01/2026, from 1 May 2026: new tariff lines inside heading 2202, no listed rate moves
      02/2026, from 1 Nov 2026: tractor-tyre retreads and seaweed fertiliser, not listed here
      06/2026 and 09/2026, from 1 Nov 2026: delivery through or for an e-commerce operator 5%
+   Every goods entry was compared on 22 December 2026 with the West Bengal tax department's
+   consolidated goods chart (No. 9/2025 and 10/2025 as amended to 31 March 2026).
    Rates change by notification: every rate here can be overridden in
    the tool, and entries marked v:true are ones you should confirm against the current notification
    before you rely on them. Plain-language names and keywords are ours, not the legal text.
@@ -13,6 +15,7 @@
    Fields: id · t "g" goods / "s" services · c HSN heading or SAC group (4 digits) · c6 six-digit
    subheading/SAC where we list one · n name · k search keywords (incl. Hindi/regional names) ·
    r rate in basis points (500 = 5%) · slab {p: PARAMS key, lo, hi} value-dependent rate ·
+   unit label for the value box, where the taxable value is not the sale price ·
    ng outside GST · itc:false rate applies only without input tax credit · cess:true a separate
    levy/cess may apply · v confirm before relying · note condition · w misclassification warnings ·
    see ids of entries this is often confused with. */
@@ -28,15 +31,15 @@
   };
 
   // Notification 10/2025-CT(Rate), from 22 September 2025: the 5% covers packs of not more than 25 kg or 25 litre.
-  var PACK = "5% applies only to a pack of 25 kg or 25 litre or less that is pre-packaged and labelled for retail sale. Loose goods are nil, and so is a sealed, labelled bag above 25 kg or 25 litre (26, 30 or 50 kg).";
+  var PACK = "5% applies only to a pack of 25 kg or 25 litre or less that is pre-packaged and labelled for retail sale. Loose goods are nil, and so is a sealed, labelled bag above 25 kg or 25 litre (26, 30 or 50 kg). A big sack that holds several such retail packs is 5%.";
 
   var E = [
     // ---- dairy, eggs, honey
     { id: "milk", t: "g", c: "0401", n: "Milk — fresh, pasteurised or UHT", k: ["milk", "doodh", "dudh", "uht", "tetra", "toned", "pasteurised"], r: 0,
       w: ["Flavoured milk and milk-based drinks are not 0401 — they are beverages under 2202 and taxed differently.", "Condensed milk and milk powder are 0402, not 0401."], see: ["condensed", "plantmilk"] },
     { id: "condensed", t: "g", c: "0402", n: "Condensed milk, milk powder", k: ["condensed", "milkmaid", "milk powder", "dairy whitener", "skimmed"], r: 500, v: true, see: ["milk"] },
-    { id: "curd-loose", t: "g", c: "0403", n: "Curd, lassi, buttermilk — loose, or above 25 kg or litre", k: ["curd", "dahi", "lassi", "buttermilk", "chaas", "chhach", "yoghurt"], r: 0, v: true, w: [PACK], see: ["curd-pack"] },
-    { id: "curd-pack", t: "g", c: "0403", n: "Curd, lassi, buttermilk — pre-packaged and labelled, up to 25 kg or litre", k: ["curd", "dahi", "lassi", "buttermilk", "chaas", "packaged", "yoghurt"], r: 500, v: true, w: [PACK], see: ["curd-loose"] },
+    { id: "curd-loose", t: "g", c: "0403", n: "Curd, lassi, buttermilk — loose, or above 25 kg or litre", k: ["curd", "dahi", "lassi", "buttermilk", "chaas", "chhach"], r: 0, v: true, w: [PACK, "Yoghurt, cream and flavoured or fruit curd are 5%, loose or packed."], see: ["curd-pack"] },
+    { id: "curd-pack", t: "g", c: "0403", n: "Curd, lassi, buttermilk — pre-packaged and labelled, up to 25 kg or litre", k: ["curd", "dahi", "lassi", "buttermilk", "chaas", "packaged", "yoghurt"], r: 500, v: true, w: [PACK, "Yoghurt, cream and flavoured or fruit curd are 5%, loose or packed."], see: ["curd-loose"] },
     { id: "butter", t: "g", c: "0405", c6: "040510", n: "Butter", k: ["butter", "makhan", "makkhan"], r: 500 },
     { id: "ghee", t: "g", c: "0405", c6: "040590", n: "Ghee", k: ["ghee", "ghi", "clarified butter", "desi ghee"], r: 500,
       w: ["Vanaspati (hydrogenated vegetable oil) is not ghee — it is under Chapter 15."] },
@@ -44,18 +47,19 @@
       w: ["Cheese (processed cheese, cheese slices, mozzarella) shares heading 0406 but is 5%. The product decides the rate, not the heading."], see: ["cheese"] },
     { id: "cheese", t: "g", c: "0406", n: "Cheese (processed, slices, mozzarella)", k: ["cheese", "mozzarella", "cheddar", "slices"], r: 500, see: ["paneer"] },
     { id: "eggs", t: "g", c: "0407", n: "Eggs, in shell, fresh", k: ["egg", "anda", "ande", "eggs"], r: 0 },
-    { id: "honey", t: "g", c: "0409", c6: "040900", n: "Natural honey", k: ["honey", "shahad", "madhu"], r: 500, v: true,
-      note: "Rate shown is for packed and labelled honey; loose honey may differ — check current rules.",
-      w: ["Artificial honey and honey-based preparations are not 0409."] },
+    { id: "honey", t: "g", c: "0409", c6: "040900", n: "Natural honey — pre-packaged and labelled, up to 25 kg or litre", k: ["honey", "shahad", "madhu", "packaged"], r: 500,
+      w: [PACK, "Artificial honey and honey-based preparations are not 0409."], see: ["honey-loose"] },
+    { id: "honey-loose", t: "g", c: "0409", c6: "040900", n: "Natural honey — loose, or above 25 kg or litre", k: ["honey", "shahad", "madhu"], r: 0, w: [PACK], see: ["honey"] },
 
     // ---- vegetables, fruit, nuts
     { id: "potato", t: "g", c: "0701", n: "Potatoes — fresh or chilled", k: ["potato", "aloo", "alu"], r: 0, see: ["frozen-veg"] },
     { id: "tomato", t: "g", c: "0702", c6: "070200", n: "Tomatoes — fresh or chilled", k: ["tomato", "tamatar"], r: 0 },
     { id: "onion", t: "g", c: "0703", c6: "070310", n: "Onions, shallots — fresh or chilled", k: ["onion", "pyaz", "pyaaz", "kanda", "shallot"], r: 0,
-      w: ["Dehydrated onion flakes or powder are not fresh vegetables — they move to 0712 at a different rate."] },
+      w: ["Dehydrated onion flakes or powder are 0712, a different code. They are nil too, unless prepared further."] },
     { id: "veg", t: "g", c: "0709", n: "Other fresh vegetables (greens, gourds, chillies)", k: ["vegetable", "sabzi", "sabji", "palak", "spinach", "bhindi", "okra", "gourd", "lauki", "green chilli", "mirchi", "brinjal", "baingan"], r: 0,
-      w: ["Frozen vegetables are 0710 and not nil-rated."], see: ["frozen-veg"] },
-    { id: "frozen-veg", t: "g", c: "0710", n: "Frozen vegetables (frozen peas, mixed veg)", k: ["frozen", "frozen peas", "matar", "mixed vegetable"], r: 500, v: true, see: ["veg", "potato"] },
+      w: ["Frozen vegetables are 0710, a different code. They are nil too."], see: ["frozen-veg"] },
+    { id: "frozen-veg", t: "g", c: "0710", n: "Frozen vegetables (frozen peas, mixed veg)", k: ["frozen", "frozen peas", "matar", "mixed vegetable"], r: 0,
+      w: ["Nil covers vegetables that are raw, steamed or boiled, then frozen. Frozen vegetables prepared any other way (French fries) are 2004, at 5%."], see: ["veg", "potato"] },
     { id: "pulses-loose", t: "g", c: "0713", n: "Dried pulses (dal) — loose, or bags above 25 kg", k: ["dal", "daal", "pulses", "lentil", "chana", "moong", "toor", "arhar", "urad", "masoor", "rajma"], r: 0, w: [PACK], see: ["pulses-pack"] },
     { id: "pulses-pack", t: "g", c: "0713", n: "Dried pulses (dal) — pre-packaged and labelled, up to 25 kg", k: ["dal", "daal", "pulses", "lentil", "packaged", "branded"], r: 500, w: [PACK], see: ["pulses-loose"] },
     { id: "coconut", t: "g", c: "0801", n: "Coconuts — fresh (incl. tender coconut)", k: ["coconut", "nariyal", "tender coconut", "elaneer"], r: 0,
@@ -73,8 +77,9 @@
 
     // ---- tea, coffee, spices, cereals, flour
     { id: "tea", t: "g", c: "0902", n: "Tea (leaf, dust, CTC)", k: ["tea", "chai", "patti", "chai patti", "ctc", "green tea"], r: 500,
-      w: ["Instant tea or tea premixes can fall under 2101 — read the heading."] },
-    { id: "coffee", t: "g", c: "0901", n: "Coffee — beans, roasted or ground", k: ["coffee", "beans", "filter coffee", "ground coffee"], r: 500, see: ["instant-coffee"] },
+      w: ["Unprocessed green tea leaves are nil.", "Instant tea or tea premixes can fall under 2101 — read the heading."] },
+    { id: "coffee", t: "g", c: "0901", n: "Coffee — roasted beans or ground", k: ["coffee", "beans", "filter coffee", "ground coffee"], r: 500,
+      w: ["Coffee beans that are not roasted are nil."], see: ["instant-coffee"] },
     { id: "instant-coffee", t: "g", c: "2101", n: "Instant coffee, coffee extracts", k: ["instant coffee", "coffee extract", "nescafe", "soluble"], r: 500, see: ["coffee"] },
     { id: "spices", t: "g", c: "0904", n: "Spices — pepper, dried chilli (whole or powder)", k: ["pepper", "kali mirch", "chilli powder", "lal mirch", "spice", "masala", "jeera", "cumin"], r: 500,
       w: ["Fresh (not dried) green chillies are vegetables and nil-rated."], see: ["veg"] },
@@ -84,7 +89,8 @@
     { id: "rice-pack", t: "g", c: "1006", c6: "100630", n: "Rice — pre-packaged and labelled, up to 25 kg", k: ["rice", "chawal", "basmati", "packaged", "branded", "bag"], r: 500, w: [PACK], see: ["rice-loose"] },
     { id: "atta-loose", t: "g", c: "1101", c6: "110100", n: "Wheat flour (atta, maida) — loose, or bags above 25 kg", k: ["atta", "aata", "wheat flour", "maida", "flour", "gehu", "chakki"], r: 0, w: [PACK], see: ["atta-pack"] },
     { id: "atta-pack", t: "g", c: "1101", c6: "110100", n: "Wheat flour (atta, maida) — pre-packaged and labelled, up to 25 kg", k: ["atta", "aata", "wheat flour", "maida", "flour", "packaged", "branded"], r: 500, w: [PACK], see: ["atta-loose"] },
-    { id: "besan", t: "g", c: "1106", n: "Besan (gram flour) — loose, or bags above 25 kg", k: ["besan", "gram flour", "chickpea flour"], r: 0, w: [PACK] },
+    { id: "besan", t: "g", c: "1106", n: "Besan (gram flour) — loose, or bags above 25 kg", k: ["besan", "gram flour", "chickpea flour"], r: 0, w: [PACK], see: ["besan-pack"] },
+    { id: "besan-pack", t: "g", c: "1106", n: "Besan (gram flour) — pre-packaged and labelled, up to 25 kg", k: ["besan", "gram flour", "chickpea flour", "packaged", "branded"], r: 500, w: [PACK], see: ["besan"] },
     { id: "salt", t: "g", c: "2501", n: "Common salt", k: ["salt", "namak", "rock salt", "sendha"], r: 0 },
     { id: "sugar", t: "g", c: "1701", c6: "170199", n: "Sugar (refined, cane)", k: ["sugar", "cheeni", "chini", "shakkar"], r: 500 },
     { id: "edible-oil", t: "g", c: "1508", n: "Edible oils — groundnut, mustard, sunflower, palm", k: ["oil", "tel", "groundnut oil", "mustard oil", "sarson", "sunflower oil", "palm oil", "refined oil", "edible oil", "cooking oil"], r: 500,
@@ -97,8 +103,11 @@
       w: ["Indian sweets (mithai) made of milk, khoa or flour are often classified elsewhere (e.g. 2106) — check your product."], see: ["chocolate"] },
     { id: "chocolate", t: "g", c: "1806", n: "Chocolate and cocoa products", k: ["chocolate", "cocoa", "choco", "bar"], r: 500, see: ["confectionery"] },
     { id: "pasta", t: "g", c: "1902", n: "Pasta, noodles, vermicelli", k: ["pasta", "noodles", "maggi", "vermicelli", "sevai", "seviyan", "macaroni"], r: 500 },
-    { id: "cornflakes", t: "g", c: "1904", n: "Cornflakes, muesli, puffed cereals", k: ["cornflakes", "muesli", "oats", "cereal", "flakes", "poha"], r: 500, v: true,
-      w: ["Plain flattened rice (poha) and puffed rice (murmura) have their own entries — do not assume the breakfast-cereal rate."] },
+    { id: "cornflakes", t: "g", c: "1904", n: "Cornflakes, muesli, puffed cereals", k: ["cornflakes", "muesli", "oats", "cereal", "flakes"], r: 500, v: true,
+      w: ["Flattened rice (poha) and puffed rice (murmura) share this code but not this rate: nil when loose or in a bag above 25 kg, 5% in a labelled retail pack of 25 kg or less."], see: ["poha-loose", "poha-pack"] },
+    // Notification 10/2025 serial 98 (nil) and 9/2025 Schedule I serial 121 (5%, pre-packaged and labelled)
+    { id: "poha-loose", t: "g", c: "1904", n: "Poha, murmura (flattened or puffed rice) — loose, or bags above 25 kg", k: ["poha", "pohe", "aval", "chira", "flattened rice", "beaten rice", "murmura", "kurmura", "muri", "puffed rice"], r: 0, w: [PACK], see: ["poha-pack", "cornflakes"] },
+    { id: "poha-pack", t: "g", c: "1904", n: "Poha, murmura (flattened or puffed rice) — pre-packaged and labelled, up to 25 kg", k: ["poha", "pohe", "aval", "chira", "flattened rice", "beaten rice", "murmura", "kurmura", "muri", "puffed rice", "packaged", "branded"], r: 500, w: [PACK], see: ["poha-loose", "cornflakes"] },
     { id: "bread", t: "g", c: "1905", c6: "190590", n: "Bread, pizza bread", k: ["bread", "pav", "bun", "pizza base", "pizza bread", "double roti"], r: 0, see: ["biscuits", "roti"] },
     { id: "roti", t: "g", c: "1905", n: "Roti, chapati, paratha, parotta, khakhra (Indian breads)", k: ["roti", "chapati", "paratha", "parotta", "khakhra", "phulka", "naan", "kulcha", "bhakri", "indian bread"], r: 0, v: true,
       note: "Indian breads by whatever name were made nil-rated from 22 Sep 2025 — confirm the exact entry covers your product.",
@@ -108,14 +117,16 @@
       w: ["A cake sold from a bakery counter is goods; the same cake served in a café is part of restaurant service (SAC 9963)."], see: ["restaurant"] },
     { id: "jam", t: "g", c: "2007", n: "Jams, jellies, marmalade", k: ["jam", "jelly", "marmalade", "murabba"], r: 500, v: true },
     { id: "juice", t: "g", c: "2009", n: "Fruit and vegetable juices (no added gas)", k: ["juice", "ras", "fruit juice", "mango juice", "orange juice"], r: 500,
-      w: ["Carbonated fruit drinks and drinks with added sugar are 2202, not 2009 — very different rate."], see: ["aerated"] },
+      w: ["Carbonated fruit drinks are 2202, at 40%. Still drinks based on fruit juice or pulp are 5%: tariff line 2202 99 21 or 2202 99 29 from 1 May 2026 (No. 01/2026), 2202 99 20 before."], see: ["aerated"] },
     { id: "sauce", t: "g", c: "2103", c6: "210320", n: "Ketchup, sauces, mayonnaise", k: ["ketchup", "sauce", "mayonnaise", "chutney", "condiment"], r: 500, v: true },
     { id: "icecream", t: "g", c: "2105", c6: "210500", n: "Ice cream", k: ["ice cream", "kulfi", "icecream", "frozen dessert"], r: 500,
       w: ["Ice cream served at a parlour that only sells pre-made ice cream is still a supply of goods — not restaurant service."] },
     { id: "namkeen", t: "g", c: "2106", c6: "210690", n: "Namkeen, bhujia, mixture", k: ["namkeen", "bhujia", "mixture", "farsan", "chivda", "sev", "snack"], r: 500,
       w: ["Potato chips and extruded snacks (kurkure-type) have separate entries under 2005 / 1904 — check your product."] },
-    { id: "panmasala", t: "g", c: "2106", n: "Pan masala", k: ["pan masala", "paan masala", "gutka", "supari mix"], r: 4000, cess: true, v: true,
-      note: "40% applies to supplies from 1 February 2026. Up to 31 January 2026 it was 28% plus cess: for an invoice of that time, override the rate to 28 and enter the cess. Pan masala and tobacco carry additional levies besides GST whose structure changed in 2025–26 — check current rules and enter any cess yourself." },
+    { id: "panmasala", t: "g", c: "2106", c6: "210690", n: "Pan masala", k: ["pan masala", "paan masala", "supari mix"], r: 4000, v: true,
+      unit: "Printed retail price × 100 ÷ 140, per unit",
+      note: "40% applies to supplies from 1 February 2026, on a value set by the printed retail price and not by your selling price (Rule 31D, CGST Rules): retail price × 100 ÷ 140. A ₹10 pack has a value of ₹7.14 and tax of ₹2.86, whatever you sell it for. Type that value; the line total is then the retail price, not what your buyer pays. Up to 31 January 2026 it was 28% plus cess: for an invoice of that time, use the old value, override the rate to 28 and enter the cess. GST compensation cess ended that day. Other levies on makers continue, so check current rules.",
+      w: ["Gutka contains tobacco, so it is not this code: see heading 2403. That is also 40%, valued by the printed retail price."] },
     { id: "water", t: "g", c: "2201", n: "Packaged drinking water", k: ["water", "pani", "bisleri", "mineral water", "packaged water", "jar"], r: 500, v: true, see: ["aerated"] },
     { id: "aerated", t: "g", c: "2202", c6: "220210", n: "Aerated / carbonated drinks with added sugar", k: ["cold drink", "soft drink", "soda", "cola", "aerated", "carbonated", "pepsi", "fizzy"], r: 4000,
       w: ["Fruit juice (2009) and packaged drinking water (2201) are different entries at lower rates.", "Caffeinated and carbonated fruit drinks are also in the 40% bracket — check current rules."], see: ["juice", "water"] },
@@ -201,7 +212,7 @@
     { id: "bike-big", t: "g", c: "8711", n: "Motorcycles above 350 cc", k: ["motorcycle", "superbike", "bike"], r: 4000, see: ["bike-small"] },
     { id: "bicycle", t: "g", c: "8712", c6: "871200", n: "Bicycles (non-motorised)", k: ["bicycle", "cycle", "saikil"], r: 500 },
     { id: "autoparts", t: "g", c: "8708", n: "Parts of motor vehicles", k: ["spare parts", "auto parts", "brake", "clutch", "bumper", "silencer"], r: 1800,
-      w: ["Parts with their own heading (tyres 4011, batteries 8507, lamps) are classified there, not 8708."] },
+      w: ["Parts with their own heading (tyres 4011, batteries 8507, lamps) are classified there, not 8708.", "Tractor parts named in the schedule (brakes, clutch, gear box, radiator, silencer, wheels) are 5%."] },
     { id: "spectacles", t: "g", c: "9004", n: "Corrective spectacles", k: ["spectacles", "chashma", "glasses", "specs", "lens"], r: 500, v: true,
       w: ["Sunglasses and fashion goggles are not corrective spectacles."] },
     { id: "thermometer", t: "g", c: "9025", n: "Clinical thermometers", k: ["thermometer", "medical device"], r: 500, v: true },
@@ -241,11 +252,11 @@
       note: "Applies to a goods transport agency issuing a consignment note. Who pays (forward or reverse charge) and the with-ITC alternative rate depend on current rules — check before invoicing.",
       w: ["A truck owner hiring out the vehicle without a consignment note is not a GTA."] },
     { id: "courier", t: "s", c: "9968", c6: "996812", n: "Courier services", k: ["courier", "parcel", "delivery", "shipping"], r: 1800, see: ["delivery-app"] },
-    { id: "delivery-app", t: "s", c: "9968", n: "Delivery through an e-commerce app, or of goods sold through one", k: ["delivery", "app delivery", "delivery boy", "rider", "last mile", "e-commerce", "ecommerce"], r: 500, itc: false,
+    { id: "delivery-app", t: "s", c: "9968", n: "Delivery through an e-commerce app by someone not liable to register, or of goods sold through an app", k: ["delivery", "app delivery", "delivery boy", "rider", "last mile", "e-commerce", "ecommerce"], r: 500, itc: false,
       note: "From 1 November 2026 (Notifications 06/2026 and 09/2026-Central Tax (Rate)). For an earlier supply, check the rule of that time.",
       w: ["If you deliver through an app and are not liable to register for GST, the app pays this tax. You charge none.",
         "Courier and postal services are not in this entry. Courier stays at 18%.",
-        "Any other delivery, neither through an app nor of goods sold through one, is not in this entry either — confirm its rate."], see: ["courier"] },
+        "If you are liable to register, your delivery through an app is in this entry only when the goods were sold through an e-commerce operator. Any other delivery is not in this entry — confirm its rate."], see: ["courier"] },
     { id: "cab", t: "s", c: "9964", n: "Cab, taxi, radio taxi (passenger transport)", k: ["cab", "taxi", "auto rickshaw", "ride"], r: 500, itc: false, v: true },
     { id: "air", t: "s", c: "9964", n: "Air travel — economy class", k: ["air ticket", "flight", "airline", "economy"], r: 500, v: true },
     { id: "rent-commercial", t: "s", c: "9972", c6: "997212", n: "Renting of shop, office, godown", k: ["rent", "shop rent", "office rent", "godown", "warehouse", "lease", "kiraya", "commercial property"], r: 1800, see: ["rent-residential"] },
